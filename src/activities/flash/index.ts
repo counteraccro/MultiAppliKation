@@ -1,12 +1,18 @@
-import { renderQuestionScreen } from '../../components/question-screen';
+import { renderAlbum } from '../../components/album';
+import { albumCard, progressCard } from '../../components/home-cards';
+import { renderQuestionScreen, type SeriesSummary } from '../../components/question-screen';
 import { renderResult } from '../../components/result';
 import { topbar } from '../../components/topbar';
 import { h } from '../../core/dom';
+import { emptyCounts } from '../../core/mastery';
+import { countStickers } from '../../core/stickers';
 import type { Attempt } from '../../core/series';
 import type { Activity, ActivityContext } from '../types';
 import { DECK_SIZE, knownCount, missedCards, type Subtraction } from './cards';
-import { readFlashData, recordCard } from './data';
+import { readFlashData, recordCard, recordSeries } from './data';
+import { LEVEL_LABELS, levelCounts, renderFlashProgress } from './progress-screen';
 import { FlashSession, type FlashResult } from './session';
+import { FLASH_STICKERS, unlockFlashStickers } from './stickers';
 
 /**
  * Calcul flash : des séries de cartes, comme l'appli Anki.
@@ -73,9 +79,25 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
                 .filter(Boolean)
                 .join(' '),
             ),
+          h(
+            'div',
+            { class: 'home-cards' },
+            progressCard(
+              { ...emptyCounts(), ...levelCounts(data) },
+              { ...LEVEL_LABELS, progress: '', mastered: '' },
+              progress,
+            ),
+            albumCard(countStickers(data, FLASH_STICKERS), FLASH_STICKERS.length, album),
+          ),
         ),
       );
     });
+
+  const progress = () => show(() => renderFlashProgress(root, ctx.profile, load(), home));
+  const album = () =>
+    show(() =>
+      renderAlbum(root, { backLabel: 'Calcul flash', profile: ctx.profile, stickers: FLASH_STICKERS, data: load(), onBack: home }),
+    );
 
   const play = () =>
     show(() => {
@@ -85,19 +107,21 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
         label: 'Soustractions',
         cards: true,
         onQuit: home,
-        onDone: () => showResult(session.result()),
+        onDone: (summary) => showResult(session.result(), summary),
       });
     });
 
-  function showResult(result: FlashResult) {
+  function showResult(result: FlashResult, { bestStreak }: SeriesSummary) {
     const data = load();
-    data.seriesDone = (data.seriesDone ?? 0) + 1;
+    recordSeries(data);
+    const rewards = unlockFlashStickers(data, { ...result, bestStreak });
     ctx.save(data);
     const all = result.correct === result.total;
     show(() =>
       renderResult(root, {
         title: 'Soustractions',
         celebrate: all,
+        rewards,
         highlight: h(
           'p',
           { class: 'big-count' },

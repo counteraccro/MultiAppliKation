@@ -1413,6 +1413,33 @@ button {
   }
 }
 
+/* Calcul flash, Mes progrès : une barre par cas. */
+.flash-kinds {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.flash-kinds li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.flash-kinds .card-title small,
+.flash-kinds li > small {
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
 /* Calcul flash : un paquet par ligne, sur toute la largeur. */
 .mode-buttons.decks {
   grid-template-columns: minmax(0, 1fr);

@@ -33,10 +33,23 @@ Ce n'est pas une ceinture : c'est un entraînement libre, « un peu comme l'appl
 - La série finit quand toutes les cartes sont trouvées. Résultat : « N / 20 du premier coup »
   et la liste des calculs ratés, à retravailler.
 
+## Mes progrès et Mes autocollants (29/11/2026)
+
+Deux cartes sur l'accueil, comme dans les Tables.
+
+- **Mes progrès** : 810 cartes, c'est trop pour une grille. À la place :
+  « N soustractions réussies sur 810 », puis une barre par cas (« Je reste dans la dizaine »,
+  « Je pars d'une dizaine ronde », « Je passe la dizaine ») aux couleurs habituelles :
+  vert = réussie la dernière fois, rouge = à revoir, beige = pas encore vue.
+  En dessous, la liste des cartes à revoir.
+- **Mes autocollants** (11) : Première série 🃏, En feu 🔥 (10 d'affilée), Sans faute 🎯 (20 / 20),
+  Rattrapage 🩹 (une carte ratée la fois d'avant, réussie), Saute-dizaine 🦘 (25 passages de dizaine
+  réussis), 10 séries 📚, 5 jours 📅, Cent cartes 💯, 15 jours 🗓️, Champion 🏆 (400), Tout le paquet 👑 (810).
+
 ## Comment c'est fait
 
 - `src/activities/flash/` : `cards.ts` (les cartes, les trois cas, le choix d'une série),
-  `session.ts`, `data.ts`, `index.ts` (accueil et résultat).
+  `session.ts`, `data.ts`, `index.ts` (accueil et résultat), `progress-screen.ts`, `stickers.ts`.
 - La série est la `Series` commune (une question ratée revient 3 questions plus loin).
 - L'écran de question a une option `cards` : la question est dessinée comme une carte
   et le compteur montre les cartes restantes (`remaining`) au lieu de « 5 / 20 ».

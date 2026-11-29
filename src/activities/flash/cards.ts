@@ -37,9 +37,17 @@ export function cardFromKey(key: string): Subtraction {
   return { a, b, prompt: `${a} − ${b}`, answer: a - b };
 }
 
-const kindOfKey = (key: string) => {
+export const kindOfKey = (key: string) => {
   const { a, b } = cardFromKey(key);
   return kindOf(a, b);
+};
+
+/** Les trois cas, dans l'ordre de difficulté, et comment les dire à un enfant. */
+export const KINDS: readonly Kind[] = ['sans', 'ronde', 'passage'];
+export const KIND_LABELS: Record<Kind, { title: string; example: string }> = {
+  sans: { title: 'Je reste dans la dizaine', example: '78 − 6' },
+  ronde: { title: 'Je pars d’une dizaine ronde', example: '50 − 4' },
+  passage: { title: 'Je passe la dizaine', example: '23 − 7' },
 };
 
 /** Cartes par série. */
@@ -54,9 +62,12 @@ export function missedCards(state: LeitnerState): string[] {
   return Object.keys(state).filter((key) => boxOf(state, key) === 1);
 }
 
-/** Cartes déjà réussies du premier coup au moins une fois (et pas ratées depuis). */
-export function knownCount(state: LeitnerState): number {
-  return Object.keys(state).filter((key) => boxOf(state, key) > 1).length;
+/** Carte réussie du premier coup la dernière fois qu'elle est sortie. */
+export const isKnown = (state: LeitnerState, key: string) => state[key] !== undefined && boxOf(state, key) > 1;
+
+/** Cartes réussies du premier coup la dernière fois (`kind` : d'un seul cas). */
+export function knownCount(state: LeitnerState, kind?: Kind): number {
+  return Object.keys(state).filter((key) => isKnown(state, key) && (!kind || kindOfKey(key) === kind)).length;
 }
 
 /**

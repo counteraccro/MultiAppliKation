@@ -27,3 +27,4 @@ Ceintures, Calcul mental, étape 2 : les décimaux, de la bleu clair à la marro
 Ceintures, Calcul mental, étape 3 : les fractions et les pourcentages, de la grise à la brillante ; la matière est complète (01/11/2026).
 Partout, après une erreur : sa réponse en haut, ses fautes barrées, la bonne en dessous, toutes les différences surlignées (06/11/2026).
 Calcul flash : cinquième activité, des cartes « comme Anki », premier paquet de soustractions du CE1 (78 − 6) (29/11/2026).
+Calcul flash : Mes progrès (une barre par cas, cartes à revoir) et album de 11 autocollants (29/11/2026).
