@@ -106,6 +106,8 @@ export interface QuizSession<Q extends QuizQuestion = QuizQuestion> {
   readonly total: number;
   /** Nombre de questions déjà tentées une première fois. */
   readonly attempted: number;
+  /** Questions qui restent à trouver, celles qui reviennent comprises (cartes du Calcul flash). */
+  readonly remaining?: number;
   /** Question à poser, ou undefined quand la série est finie. */
   current(): Q | undefined;
   /** Enregistre la réponse tapée à la question courante ; renvoie true si elle est juste. */

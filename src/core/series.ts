@@ -38,6 +38,11 @@ export class Series<Q extends QuizQuestion> implements QuizSession<Q> {
     return this.firstAttempts.size;
   }
 
+  /** Questions qui restent à trouver, celles qui reviennent comprises. */
+  get remaining(): number {
+    return this.queue.length;
+  }
+
   current(): Q | undefined {
     return this.queue[0];
   }

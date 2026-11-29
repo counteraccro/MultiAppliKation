@@ -75,6 +75,11 @@ export interface QuestionScreenOptions {
   hyphen?: boolean;
   /** Grands nombres (numération) : ce qui est tapé et la réponse s'écrivent par classes, « 57 842 ». */
   classes?: boolean;
+  /**
+   * Cartes (Calcul flash) : la question est une carte, le compteur dit combien il en reste.
+   * Une carte réussie s'en va, une carte ratée revient plus tard.
+   */
+  cards?: boolean;
   onDone(summary: SeriesSummary): void;
   onQuit(): void;
 }
@@ -265,6 +270,8 @@ export function renderQuestionScreen(root: HTMLElement, options: QuestionScreenO
         if (milestone) sounds.streak();
         else sounds.correct();
         renderStreak(milestone);
+        // Carte réussie : elle s'en va.
+        if (options.cards) equation.classList.add('card-out');
         timer = window.setTimeout(next, CORRECT_PAUSE_MS);
       } else {
         state = 'wrong';
@@ -555,6 +562,12 @@ export function renderQuestionScreen(root: HTMLElement, options: QuestionScreenO
   }
 
   function renderProgress() {
+    if (options.cards && session.remaining !== undefined) {
+      const left = session.remaining;
+      progress.textContent = `🃏 ${left}`;
+      progressText.textContent = `${left} carte${left > 1 ? 's' : ''} à trouver`;
+      return;
+    }
     // Numéro de la question à l'écran : pendant la correction, c'est encore celle qui vient d'être posée.
     const shown = Math.min(session.attempted + (state === 'asking' ? 1 : 0), session.total);
     if (session.total > MAX_DOTS) {
@@ -578,6 +591,12 @@ export function renderQuestionScreen(root: HTMLElement, options: QuestionScreenO
     renderProgress();
     typed = '';
     asked = question;
+    if (options.cards) {
+      // Nouvelle carte : elle arrive (l'animation repart à chaque fois).
+      equation.classList.remove('card-out', 'card-in');
+      void equation.offsetWidth;
+      equation.classList.add('card-in');
+    }
     // Le pavé ou le clavier reste d'une question à l'autre ; les boutons changent à chaque fois.
     const nextMode = modeOf(question);
     if (input === undefined || nextMode !== mode || ['choices', 'paint', 'order', 'measure', 'clock'].includes(nextMode)) {
@@ -633,7 +652,7 @@ export function renderQuestionScreen(root: HTMLElement, options: QuestionScreenO
 
   const section = h(
     'section',
-    { class: 'play' },
+    { class: options.cards ? 'play cards' : 'play' },
     h(
       'header',
       { class: 'play-bar' },

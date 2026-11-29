@@ -27,3 +27,4 @@ Application en ligne : https://counteraccro.github.io/MultiAppliKation/
 15. [Ceintures : le Calcul posé](15-ceintures-calcul-pose.md) — quatrième matière, les opérations posées pas à pas
 17. [Mesure d'audience](17-mesure-audience.md) — GoatCounter, anonyme et sans cookie : écrans ouverts, activité et classe
 19. [Ceintures : la Grammaire](19-ceintures-grammaire.md) — septième matière, colorier les fonctions et donner les natures
+22. [Calcul flash](22-calcul-flash.md) — cinquième activité : des cartes comme Anki, soustractions du CE1

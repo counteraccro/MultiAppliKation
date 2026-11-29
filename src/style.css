@@ -1370,6 +1370,70 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+/* Calcul flash : la question est une carte qui arrive, et s'en va quand elle est réussie. */
+.play.cards .equation {
+  min-width: min(100%, 340px);
+  padding: 0.35em 0.5em;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.play.cards .equation.card-in {
+  animation: card-in 0.25s ease-out;
+}
+
+.play.cards .equation.card-out {
+  animation: card-out 0.45s ease-in forwards;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px) rotate(3deg);
+  }
+}
+
+@keyframes card-out {
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-60px) rotate(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .play.cards .equation.card-in,
+  .play.cards .equation.card-out {
+    animation: none;
+  }
+}
+
+/* Calcul flash : un paquet par ligne, sur toute la largeur. */
+.mode-buttons.decks {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.button.mode.deck {
+  font-size: 1.4rem;
+  background: #9b5de5;
+  box-shadow: 0 4px 0 #7a3fc2;
+}
+
+.deck-grade {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  font-size: 0.7em;
+  vertical-align: middle;
+}
+
 /* Nombre caché : « 7 × ? = 56 » est plus long, il doit tenir sur une ligne. */
 .equation.long {
   font-size: clamp(2.2rem, 10vw, 4.5rem);
