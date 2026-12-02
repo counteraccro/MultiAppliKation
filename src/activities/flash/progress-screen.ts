@@ -1,7 +1,7 @@
 import { topbar } from '../../components/topbar';
 import { h } from '../../core/dom';
 import type { Profile } from '../../core/storage';
-import { ALL_CARDS, cardFromKey, isKnown, KIND_LABELS, KINDS, kindOfKey, knownCount, missedCards, type Kind } from './cards';
+import { ALL_CARDS, cardFromKey, DECKS, isKnown, KIND_LABELS, KINDS, kindOfKey, knownCount, missedCards, type Kind } from './cards';
 import type { FlashData } from './data';
 
 /** Trois niveaux seulement : jamais vue, à revoir (ratée la dernière fois), réussie. */
@@ -9,9 +9,9 @@ type Level = 'unseen' | 'learning' | 'known';
 export const LEVEL_LABELS: Record<Level, string> = { known: 'Réussies', learning: 'À revoir', unseen: 'Pas encore vues' };
 const LEVELS: readonly Level[] = ['known', 'learning', 'unseen'];
 
-export function levelCounts(data: FlashData, kind?: Kind): Record<Level, number> {
+export function levelCounts(data: FlashData, kind?: Kind, cards: readonly string[] = ALL_CARDS): Record<Level, number> {
   const state = data.subtractions;
-  const keys = kind ? ALL_CARDS.filter((key) => kindOfKey(key) === kind) : ALL_CARDS;
+  const keys = kind ? cards.filter((key) => kindOfKey(key) === kind) : cards;
   const known = keys.filter((key) => isKnown(state, key)).length;
   const learning = keys.filter((key) => state[key] !== undefined && !isKnown(state, key)).length;
   return { known, learning, unseen: keys.length - known - learning };
@@ -58,6 +58,17 @@ export function renderFlashProgress(root: HTMLElement, profile: Profile, data: F
             h('span', { class: 'card-title' }, `${KIND_LABELS[kind].title}`, h('small', {}, KIND_LABELS[kind].example)),
             bar(counts),
             h('small', {}, `${counts.known} réussie${counts.known > 1 ? 's' : ''} sur ${size}`),
+          );
+        }),
+        // Le paquet « Moins 9 » : ses cartes font partie des trois cas au-dessus.
+        ...DECKS.filter((deck) => deck.id !== 'subtractions').map((deck) => {
+          const counts = levelCounts(data, undefined, deck.cards);
+          return h(
+            'li',
+            { class: 'flash-deck' },
+            h('span', { class: 'card-title' }, `Paquet « ${deck.title} »`, h('small', {}, deck.example)),
+            bar(counts),
+            h('small', {}, `${counts.known} réussie${counts.known > 1 ? 's' : ''} sur ${deck.cards.length}`),
           );
         }),
       ),

@@ -8,7 +8,7 @@ import { emptyCounts } from '../../core/mastery';
 import { countStickers } from '../../core/stickers';
 import type { Attempt } from '../../core/series';
 import type { Activity, ActivityContext } from '../types';
-import { DECK_SIZE, knownCount, missedCards, type Subtraction } from './cards';
+import { DECK_SIZE, DECKS, knownCount, missedCards, type Deck, type Subtraction } from './cards';
 import { readFlashData, recordCard, recordSeries } from './data';
 import { LEVEL_LABELS, levelCounts, renderFlashProgress } from './progress-screen';
 import { FlashSession, type FlashResult } from './session';
@@ -61,11 +61,13 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
           h(
             'div',
             { class: 'mode-buttons decks' },
-            h(
-              'button',
-              { class: 'button mode primary deck', type: 'button', onclick: play },
-              h('span', {}, 'Soustractions', h('span', { class: 'deck-grade' }, 'CE1')),
-              h('small', {}, `78 − 6 · ${DECK_SIZE} cartes`),
+            ...DECKS.map((deck) =>
+              h(
+                'button',
+                { class: 'button mode primary deck', type: 'button', onclick: () => play(deck) },
+                h('span', {}, deck.title, h('span', { class: 'deck-grade' }, 'CE1')),
+                h('small', {}, `${deck.example} · ${DECK_SIZE} cartes`),
+              ),
             ),
           ),
           (missed > 0 || known > 0) &&
@@ -99,19 +101,19 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
       renderAlbum(root, { backLabel: 'Calcul flash', profile: ctx.profile, stickers: FLASH_STICKERS, data: load(), onBack: home }),
     );
 
-  const play = () =>
+  const play = (deck: Deck) =>
     show(() => {
-      const session = new FlashSession(load().subtractions, { onFirstAttempt });
+      const session = new FlashSession(load().subtractions, { onFirstAttempt, deck });
       return renderQuestionScreen(root, {
         session,
-        label: 'Soustractions',
+        label: deck.title,
         cards: true,
         onQuit: home,
-        onDone: (summary) => showResult(session.result(), summary),
+        onDone: (summary) => showResult(deck, session.result(), summary),
       });
     });
 
-  function showResult(result: FlashResult, { bestStreak }: SeriesSummary) {
+  function showResult(deck: Deck, result: FlashResult, { bestStreak }: SeriesSummary) {
     const data = load();
     recordSeries(data);
     const rewards = unlockFlashStickers(data, { ...result, bestStreak });
@@ -119,7 +121,7 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
     const all = result.correct === result.total;
     show(() =>
       renderResult(root, {
-        title: 'Soustractions',
+        title: deck.title,
         celebrate: all,
         rewards,
         highlight: h(
@@ -133,7 +135,7 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
           : 'Toutes les cartes sont trouvées ! Celles que tu as ratées reviendront dans la prochaine série.',
         toPractice: result.toPractice.map((q) => `${q.prompt} = ${q.answer}`),
         actions: [
-          { label: `Encore ${DECK_SIZE} cartes`, primary: true, onClick: play },
+          { label: `Encore ${DECK_SIZE} cartes`, primary: true, onClick: () => play(deck) },
           { label: 'Calcul flash', onClick: home },
         ],
       }),

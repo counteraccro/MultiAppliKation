@@ -1440,6 +1440,11 @@ button {
   color: var(--text-soft);
 }
 
+/* Le paquet « Moins 9 », un peu à part des trois cas. */
+.flash-kinds li.flash-deck {
+  margin-top: 8px;
+}
+
 /* Calcul flash : un paquet par ligne, sur toute la largeur. */
 .mode-buttons.decks {
   grid-template-columns: minmax(0, 1fr);

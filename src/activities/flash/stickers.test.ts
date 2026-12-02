@@ -56,4 +56,12 @@ describe('progrès du Calcul flash', () => {
     while (session.current()) session.answer(session.current()!.answer, 0);
     expect(session.result().recovered).toBe(1);
   });
+
+  it('As du 9 : les 90 calculs « − 9 » réussis', () => {
+    const minus9 = ALL_CARDS.filter((k) => k.endsWith('-9'));
+    const data = readFlashData({ subtractions: known(minus9.slice(1)) });
+    expect(unlockFlashStickers(data, event).map((s) => s.id)).not.toContain('minus9-all');
+    data.subtractions = known(minus9);
+    expect(unlockFlashStickers(data, event).map((s) => s.id)).toContain('minus9-all');
+  });
 });

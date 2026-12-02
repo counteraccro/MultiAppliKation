@@ -1,5 +1,5 @@
 import { toSticker, unlockRules, type Sticker, type StickerRule } from '../../core/stickers';
-import { ALL_CARDS, knownCount } from './cards';
+import { ALL_CARDS, DECKS, isKnown, knownCount } from './cards';
 import type { FlashData } from './data';
 
 /** Une série qui vient de finir. */
@@ -12,6 +12,8 @@ export interface FlashEvent {
 }
 
 type Rule = StickerRule<FlashData, FlashEvent>;
+
+const MINUS_9 = DECKS.find((deck) => deck.id === 'minus9')!.cards;
 
 // L'ordre est celui de l'album. Ne jamais changer un `id` : c'est lui qui est enregistré.
 const RULES: Rule[] = [
@@ -49,6 +51,13 @@ const RULES: Rule[] = [
     name: 'Saute-dizaine',
     hint: 'Réussis 25 calculs où tu passes la dizaine (23 − 7).',
     won: (data) => knownCount(data.subtractions, 'passage') >= 25,
+  },
+  {
+    id: 'minus9-all',
+    emoji: '9️⃣',
+    name: 'As du 9',
+    hint: `Réussis les ${MINUS_9.length} calculs « − 9 » (45 − 9).`,
+    won: (data) => MINUS_9.every((key) => isKnown(data.subtractions, key)),
   },
   {
     id: 'series-10',

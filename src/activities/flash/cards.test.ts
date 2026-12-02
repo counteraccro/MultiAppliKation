@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { LeitnerState } from '../../core/leitner';
-import { ALL_CARDS, cardFromKey, DECK_SIZE, kindOf, knownCount, missedCards, pickDeck } from './cards';
+import { ALL_CARDS, cardFromKey, DECK_SIZE, DECKS, kindOf, knownCount, missedCards, pickDeck } from './cards';
 import { FlashSession } from './session';
 
 const seeded = (seed = 1) => () => {
@@ -58,5 +58,25 @@ describe('cartes de soustraction', () => {
     while (session.current() && guard++ < 50) session.answer(session.current()!.answer, 0);
     expect(session.result()).toMatchObject({ correct: 19, total: 20 });
     expect(session.result().toPractice).toEqual([first]);
+  });
+
+  it('le paquet « Moins 9 » : 90 cartes, de 10 − 9 à 99 − 9', () => {
+    const minus9 = DECKS.find((d) => d.id === 'minus9')!;
+    expect(minus9.cards).toHaveLength(90);
+    expect(minus9.cards.map(cardFromKey).every((c) => c.b === 9 && c.a >= 10 && c.a < 100)).toBe(true);
+    const deck = pickDeck({}, seeded(), minus9);
+    expect(new Set(deck).size).toBe(DECK_SIZE);
+    expect(deck.every((k) => k.endsWith('-9'))).toBe(true);
+    expect(deck.filter((k) => kindOf(...(k.split('-').map(Number) as [number, number])) === 'passage')).toHaveLength(12);
+  });
+
+  it('« Moins 9 » ne reprend que ses cartes ratées, et une série s’y joue', () => {
+    const state: LeitnerState = { '23-7': { box: 1, lastSeen: 0 }, '23-9': { box: 1, lastSeen: 0 } };
+    const minus9 = DECKS.find((d) => d.id === 'minus9')!;
+    const deck = pickDeck(state, seeded(), minus9);
+    expect(deck).toContain('23-9');
+    expect(deck).not.toContain('23-7');
+    const session = new FlashSession(state, { random: seeded(), deck: minus9 });
+    expect(session.current()!.b).toBe(9);
   });
 });

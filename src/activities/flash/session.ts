@@ -1,6 +1,6 @@
 import type { LeitnerState } from '../../core/leitner';
 import { Series, type Attempt } from '../../core/series';
-import { cardFromKey, cardKey, missedCards, pickDeck, type Subtraction } from './cards';
+import { cardFromKey, cardKey, DECKS, missedCards, pickDeck, type Deck, type Subtraction } from './cards';
 
 export interface FlashResult {
   correct: number;
@@ -12,6 +12,8 @@ export interface FlashResult {
 
 export interface FlashOptions {
   random?: () => number;
+  /** Le paquet joué (« Soustractions » par défaut). */
+  deck?: Deck;
   onFirstAttempt?: (attempt: Attempt<Subtraction>) => void;
 }
 
@@ -19,8 +21,8 @@ export interface FlashOptions {
 export class FlashSession extends Series<Subtraction> {
   private readonly missedBefore: Set<string>;
 
-  constructor(state: LeitnerState, { random = Math.random, onFirstAttempt }: FlashOptions = {}) {
-    super(pickDeck(state, random).map(cardFromKey), { onFirstAttempt });
+  constructor(state: LeitnerState, { random = Math.random, onFirstAttempt, deck = DECKS[0]! }: FlashOptions = {}) {
+    super(pickDeck(state, random, deck).map(cardFromKey), { onFirstAttempt });
     this.missedBefore = new Set(missedCards(state));
   }
 

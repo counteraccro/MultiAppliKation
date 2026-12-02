@@ -42,14 +42,33 @@ Deux cartes sur l'accueil, comme dans les Tables.
   « Je pars d'une dizaine ronde », « Je passe la dizaine ») aux couleurs habituelles :
   vert = réussie la dernière fois, rouge = à revoir, beige = pas encore vue.
   En dessous, la liste des cartes à revoir.
-- **Mes autocollants** (11) : Première série 🃏, En feu 🔥 (10 d'affilée), Sans faute 🎯 (20 / 20),
+- **Mes autocollants** (12, avec As du 9 ajouté le 02/12) : Première série 🃏, En feu 🔥 (10 d'affilée), Sans faute 🎯 (20 / 20),
   Rattrapage 🩹 (une carte ratée la fois d'avant, réussie), Saute-dizaine 🦘 (25 passages de dizaine
-  réussis), 10 séries 📚, 5 jours 📅, Cent cartes 💯, 15 jours 🗓️, Champion 🏆 (400), Tout le paquet 👑 (810).
+  réussis), As du 9 9️⃣ (les 90 calculs « − 9 » réussis), 10 séries 📚, 5 jours 📅, Cent cartes 💯, 15 jours 🗓️, Champion 🏆 (400), Tout le paquet 👑 (810).
+
+## Le paquet « Moins 9 » (02/12/2026)
+
+Deuxième bouton, sous « Soustractions » : les mêmes séries, mais seulement des calculs « − 9 »
+avec un nombre de 10 à 99 (45 − 9, 60 − 9, 19 − 9) : 90 cartes.
+
+- **Mêmes règles** : 20 cartes, une carte ratée revient trois cartes plus loin, les ratées reviennent
+  à la série suivante (8 au plus), pas de chrono, réponse tapée.
+- **Le mélange** : 4 « sans changer de dizaine » (19 − 9), 4 « dizaine ronde » (60 − 9),
+  12 « en passant la dizaine » (45 − 9). Il n'y a que 9 cartes de chacun des deux premiers cas :
+  avec 6, elles reviendraient trop souvent.
+- **Les cartes sont partagées** avec « Soustractions » : 45 − 9 réussi dans un paquet l'est dans l'autre.
+  Une carte « − 9 » ratée revient dans les deux paquets ; « Moins 9 » ne reprend que les « − 9 » ratées.
+  Mes progrès et les autocollants comptent donc tout ensemble.
+- **Un autocollant à lui** : As du 9 9️⃣, quand les 90 calculs « − 9 » sont réussis (réussis du premier coup
+  la dernière fois, comme ailleurs).
+- **Mes progrès** : une ligne de plus sous les trois cas, « Paquet « Moins 9 » », N réussies sur 90.
 
 ## Comment c'est fait
 
 - `src/activities/flash/` : `cards.ts` (les cartes, les trois cas, le choix d'une série),
   `session.ts`, `data.ts`, `index.ts` (accueil et résultat), `progress-screen.ts`, `stickers.ts`.
+- Les paquets sont dans `DECKS` (`cards.ts`) : leurs cartes et leur mélange. `pickDeck` et
+  `FlashSession` prennent le paquet joué.
 - La série est la `Series` commune (une question ratée revient 3 questions plus loin).
 - L'écran de question a une option `cards` : la question est dessinée comme une carte
   et le compteur montre les cartes restantes (`remaining`) au lieu de « 5 / 20 ».

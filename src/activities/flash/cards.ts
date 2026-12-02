@@ -52,8 +52,37 @@ export const KIND_LABELS: Record<Kind, { title: string; example: string }> = {
 
 /** Cartes par série. */
 export const DECK_SIZE = 20;
-/** Une bonne part de passages de dizaine : c'est là que les enfants se trompent. */
-const MIX: Record<Kind, number> = { sans: 6, ronde: 4, passage: 10 };
+
+/**
+ * Un paquet : les cartes qu'il peut tirer et le mélange des trois cas dans une série.
+ * Les paquets partagent les mêmes cartes : 23 − 9 réussi dans « Moins 9 » l'est aussi dans « Soustractions ».
+ */
+export interface Deck {
+  id: 'subtractions' | 'minus9';
+  title: string;
+  example: string;
+  cards: readonly string[];
+  mix: Record<Kind, number>;
+}
+
+export const DECKS: readonly Deck[] = [
+  {
+    id: 'subtractions',
+    title: 'Soustractions',
+    example: '78 − 6',
+    cards: ALL_CARDS,
+    // Une bonne part de passages de dizaine : c'est là que les enfants se trompent.
+    mix: { sans: 6, ronde: 4, passage: 10 },
+  },
+  {
+    id: 'minus9',
+    title: 'Moins 9',
+    example: '45 − 9',
+    cards: ALL_CARDS.filter((key) => key.endsWith('-9')),
+    // Seulement 9 cartes « sans » (19 − 9…) et 9 « ronde » (50 − 9…) : on en met moins.
+    mix: { sans: 4, ronde: 4, passage: 12 },
+  },
+];
 /** Cartes ratées d'une série d'avant reprises dans la suivante, au plus. */
 const MAX_MISSED = 8;
 
@@ -74,20 +103,22 @@ export function knownCount(state: LeitnerState, kind?: Kind): number {
  * Les cartes d'une série : d'abord celles ratées avant (les plus anciennes en premier),
  * puis des nouvelles pour respecter le mélange des trois cas.
  */
-export function pickDeck(state: LeitnerState, random: () => number = Math.random): string[] {
+export function pickDeck(state: LeitnerState, random: () => number = Math.random, deck: Deck = DECKS[0]!): string[] {
+  const inDeck = new Set(deck.cards);
   const missed = missedCards(state)
+    .filter((key) => inDeck.has(key))
     .sort((x, y) => state[x]!.lastSeen - state[y]!.lastSeen)
     .slice(0, MAX_MISSED);
   const picked = new Set(missed);
   const count = (kind: Kind) => [...picked].filter((key) => kindOfKey(key) === kind).length;
   // Nouvelles d'abord : une carte jamais vue plutôt qu'une carte déjà réussie.
   const fresh = (kind: Kind) => {
-    const pool = shuffle(ALL_CARDS.filter((key) => !picked.has(key) && kindOfKey(key) === kind), random);
+    const pool = shuffle(deck.cards.filter((key) => !picked.has(key) && kindOfKey(key) === kind), random);
     return [...pool.filter((key) => !state[key]), ...pool.filter((key) => state[key])];
   };
   const room = () => Math.max(0, DECK_SIZE - picked.size);
-  for (const kind of Object.keys(MIX) as Kind[]) {
-    for (const key of fresh(kind).slice(0, Math.min(room(), Math.max(0, MIX[kind] - count(kind))))) picked.add(key);
+  for (const kind of KINDS) {
+    for (const key of fresh(kind).slice(0, Math.min(room(), Math.max(0, deck.mix[kind] - count(kind))))) picked.add(key);
   }
   // Beaucoup de ratées du même cas : on complète avec des passages de dizaine.
   for (const key of fresh('passage').slice(0, room())) picked.add(key);
