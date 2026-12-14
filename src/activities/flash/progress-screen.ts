@@ -1,7 +1,7 @@
 import { topbar } from '../../components/topbar';
 import { h } from '../../core/dom';
 import type { Profile } from '../../core/storage';
-import { ALL_CARDS, cardFromKey, DECKS, isKnown, KIND_LABELS, KINDS, kindOfKey, knownCount, missedCards, type Kind } from './cards';
+import { cardFromKey, DECKS, EVERY_CARD, isKnown, KIND_LABELS, KINDS, kindOfKey, knownCount, missedCards, type Kind } from './cards';
 import type { FlashData } from './data';
 
 /** Trois niveaux seulement : jamais vue, à revoir (ratée la dernière fois), réussie. */
@@ -9,7 +9,7 @@ type Level = 'unseen' | 'learning' | 'known';
 export const LEVEL_LABELS: Record<Level, string> = { known: 'Réussies', learning: 'À revoir', unseen: 'Pas encore vues' };
 const LEVELS: readonly Level[] = ['known', 'learning', 'unseen'];
 
-export function levelCounts(data: FlashData, kind?: Kind, cards: readonly string[] = ALL_CARDS): Record<Level, number> {
+export function levelCounts(data: FlashData, kind?: Kind, cards: readonly string[] = EVERY_CARD): Record<Level, number> {
   const state = data.subtractions;
   const keys = kind ? cards.filter((key) => kindOfKey(key) === kind) : cards;
   const known = keys.filter((key) => isKnown(state, key)).length;
@@ -25,7 +25,7 @@ const bar = (counts: Record<Level, number>) =>
   );
 
 /**
- * Mes progrès : 810 cartes, c'est trop pour une grille. Une barre par cas (« je passe la dizaine »…),
+ * Mes progrès : 910 cartes, c'est trop pour une grille. Une barre par cas (« je passe la dizaine »…),
  * aux couleurs des autres activités, et la liste des cartes à revoir.
  */
 export function renderFlashProgress(root: HTMLElement, profile: Profile, data: FlashData, onBack: () => void): void {
@@ -44,7 +44,7 @@ export function renderFlashProgress(root: HTMLElement, profile: Profile, data: F
         'p',
         { class: 'big-count' },
         h('strong', {}, String(knownCount(data.subtractions))),
-        h('small', {}, `soustractions réussies sur ${ALL_CARDS.length}`),
+        h('small', {}, `soustractions réussies sur ${EVERY_CARD.length}`),
       ),
       h(
         'ul',

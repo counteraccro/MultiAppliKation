@@ -35,7 +35,7 @@ const RULES: Rule[] = [
     id: 'perfect',
     emoji: '🎯',
     name: 'Sans faute',
-    hint: 'Les 20 cartes d’une série du premier coup.',
+    hint: 'Toutes les cartes d’une série du premier coup.',
     won: (_, event) => event.total >= 20 && event.correct === event.total,
   },
   {
@@ -99,7 +99,7 @@ const RULES: Rule[] = [
     emoji: '👑',
     name: 'Tout le paquet',
     hint: `Réussis les ${ALL_CARDS.length} soustractions.`,
-    won: (data) => knownCount(data.subtractions) >= ALL_CARDS.length,
+    won: (data) => knownCount(data.subtractions, undefined, ALL_CARDS) >= ALL_CARDS.length,
   },
 ];
 

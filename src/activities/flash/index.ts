@@ -8,7 +8,7 @@ import { emptyCounts } from '../../core/mastery';
 import { countStickers } from '../../core/stickers';
 import type { Attempt } from '../../core/series';
 import type { Activity, ActivityContext } from '../types';
-import { DECK_SIZE, DECKS, knownCount, missedCards, type Deck, type Subtraction } from './cards';
+import { DECKS, knownCount, missedCards, type Deck, type Subtraction } from './cards';
 import { readFlashData, recordCard, recordSeries } from './data';
 import { LEVEL_LABELS, levelCounts, renderFlashProgress } from './progress-screen';
 import { FlashSession, type FlashResult } from './session';
@@ -66,7 +66,7 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
                 'button',
                 { class: 'button mode primary deck', type: 'button', onclick: () => play(deck) },
                 h('span', {}, deck.title, h('span', { class: 'deck-grade' }, 'CE1')),
-                h('small', {}, `${deck.example} · ${DECK_SIZE} cartes`),
+                h('small', {}, `${deck.example} · ${deck.size} cartes`),
               ),
             ),
           ),
@@ -135,7 +135,7 @@ function mountFlash(root: HTMLElement, ctx: ActivityContext): () => void {
           : 'Toutes les cartes sont trouvées ! Celles que tu as ratées reviendront dans la prochaine série.',
         toPractice: result.toPractice.map((q) => `${q.prompt} = ${q.answer}`),
         actions: [
-          { label: `Encore ${DECK_SIZE} cartes`, primary: true, onClick: () => play(deck) },
+          { label: `Encore ${deck.size} cartes`, primary: true, onClick: () => play(deck) },
           { label: 'Calcul flash', onClick: home },
         ],
       }),

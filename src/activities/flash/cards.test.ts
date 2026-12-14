@@ -60,14 +60,24 @@ describe('cartes de soustraction', () => {
     expect(session.result().toPractice).toEqual([first]);
   });
 
-  it('le paquet « Moins 9 » : 90 cartes, de 10 − 9 à 99 − 9', () => {
+  it('le paquet « Moins 9 » : 190 cartes, de 10 − 9 à 199 − 9, séries de 40', () => {
     const minus9 = DECKS.find((d) => d.id === 'minus9')!;
-    expect(minus9.cards).toHaveLength(90);
-    expect(minus9.cards.map(cardFromKey).every((c) => c.b === 9 && c.a >= 10 && c.a < 100)).toBe(true);
+    expect(minus9.cards).toHaveLength(190);
+    expect(minus9.size).toBe(40);
+    expect(minus9.cards.map(cardFromKey).every((c) => c.b === 9 && c.a >= 10 && c.a < 200)).toBe(true);
+    expect(cardFromKey('123-9')).toMatchObject({ prompt: '123 − 9', answer: 114 });
     const deck = pickDeck({}, seeded(), minus9);
-    expect(new Set(deck).size).toBe(DECK_SIZE);
+    expect(new Set(deck).size).toBe(40);
     expect(deck.every((k) => k.endsWith('-9'))).toBe(true);
-    expect(deck.filter((k) => kindOf(...(k.split('-').map(Number) as [number, number])) === 'passage')).toHaveLength(12);
+    const big = deck.filter((k) => cardFromKey(k).a >= 100);
+    expect(big).toHaveLength(10);
+    const passages = (keys: string[]) => keys.filter((k) => kindOf(...(k.split('-').map(Number) as [number, number])) === 'passage');
+    expect(passages(deck)).toHaveLength(26);
+    expect(passages(big)).toHaveLength(6);
+  });
+
+  it('« Soustractions » ne tire jamais au-delà de 99', () => {
+    for (let seed = 1; seed < 20; seed++) expect(pickDeck({}, seeded(seed)).every((k) => cardFromKey(k).a < 100)).toBe(true);
   });
 
   it('« Moins 9 » ne reprend que ses cartes ratées, et une série s’y joue', () => {

@@ -42,9 +42,9 @@ Deux cartes sur l'accueil, comme dans les Tables.
   « Je pars d'une dizaine ronde », « Je passe la dizaine ») aux couleurs habituelles :
   vert = réussie la dernière fois, rouge = à revoir, beige = pas encore vue.
   En dessous, la liste des cartes à revoir.
-- **Mes autocollants** (12, avec As du 9 ajouté le 02/12) : Première série 🃏, En feu 🔥 (10 d'affilée), Sans faute 🎯 (20 / 20),
+- **Mes autocollants** (12, avec As du 9 ajouté le 02/12) : Première série 🃏, En feu 🔥 (10 d'affilée), Sans faute 🎯 (toute une série),
   Rattrapage 🩹 (une carte ratée la fois d'avant, réussie), Saute-dizaine 🦘 (25 passages de dizaine
-  réussis), As du 9 9️⃣ (les 90 calculs « − 9 » réussis), 10 séries 📚, 5 jours 📅, Cent cartes 💯, 15 jours 🗓️, Champion 🏆 (400), Tout le paquet 👑 (810).
+  réussis), As du 9 9️⃣ (les 190 calculs « − 9 » réussis), 10 séries 📚, 5 jours 📅, Cent cartes 💯, 15 jours 🗓️, Champion 🏆 (400), Tout le paquet 👑 (les 810 de « Soustractions »).
 
 ## Le paquet « Moins 9 » (02/12/2026)
 
@@ -63,11 +63,26 @@ avec un nombre de 10 à 99 (45 − 9, 60 − 9, 19 − 9) : 90 cartes.
   la dernière fois, comme ailleurs).
 - **Mes progrès** : une ligne de plus sous les trois cas, « Paquet « Moins 9 » », N réussies sur 90.
 
+### Plus de « − 9 » et les nombres jusqu'à 199 (14/12/2026)
+
+Demande de la maîtresse : plus de calculs « − 9 » par série, et des nombres de 100 à 199 (123 − 9).
+
+- **Séries de 40 cartes** dans « Moins 9 » (« Soustractions » reste à 20) :
+  30 jusqu'à 99 (5 « sans », 5 « ronde », 20 « passage ») et 10 de 100 à 199 (2 « sans » comme 139 − 9,
+  2 « ronde » comme 150 − 9 ou 100 − 9, 6 « passage » comme 123 − 9).
+- **Le paquet passe à 190 cartes** : 90 jusqu'à 99, 100 de 100 − 9 à 199 − 9. Les cartes de 100 à 199
+  ne sortent que dans « Moins 9 ».
+- **Un paquet est fait de parts** (`DeckPart` : des cartes et leur mélange) ; sa taille de série
+  est la somme des mélanges.
+- **As du 9** demande maintenant les 190. **Tout le paquet** reste les 810 de « Soustractions ».
+- **Mes progrès** : « N soustractions réussies sur 910 » ; les barres des trois cas comptent aussi
+  les cartes de 100 à 199 ; la ligne « Moins 9 » dit « sur 190 ».
+
 ## Comment c'est fait
 
 - `src/activities/flash/` : `cards.ts` (les cartes, les trois cas, le choix d'une série),
   `session.ts`, `data.ts`, `index.ts` (accueil et résultat), `progress-screen.ts`, `stickers.ts`.
-- Les paquets sont dans `DECKS` (`cards.ts`) : leurs cartes et leur mélange. `pickDeck` et
+- Les paquets sont dans `DECKS` (`cards.ts`) : leurs parts (cartes et mélange) et leur taille de série. `pickDeck` et
   `FlashSession` prennent le paquet joué.
 - La série est la `Series` commune (une question ratée revient 3 questions plus loin).
 - L'écran de question a une option `cards` : la question est dessinée comme une carte
