@@ -141,7 +141,7 @@ La Conjugaison est complète, de la blanche à la marron. Reste possible plus ta
   verbes variés et mélange de personnes et pas que des sujets avec pronom, parfois de GN ou nom propre ».
   Toujours 3 verbes et 18 formes (15 avec l'impératif), mais **les formes des 3 verbes sont mélangées**
   (`mixedQuestions` dans `verb-practice.ts`) : verbes et personnes au hasard, jamais deux fois de suite le
-  même verbe quand on peut l'éviter. Le sujet varie : je et tu restent des pronoms ; il, ils sont un pronom,
+  même verbe (un verbe qui a plus de formes restantes que les autres réunis passe en premier, 15/12/2026). Le sujet varie : je et tu restent des pronoms ; il, ils sont un pronom,
   un prénom (« Léa », « Inès et Jade ») ou un groupe nominal (« ma tante », « mes parents »), à parts égales ;
   nous, vous sont une fois sur quatre « Tom et moi », « Léa et toi ». Le genre du sujet accorde le participe
   avec être (« les maîtresses seront venues ») ; ce qui grince est une chose (« la porte », « les volets »).

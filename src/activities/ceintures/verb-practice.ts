@@ -100,7 +100,11 @@ export function mixedQuestions(exercises: readonly Exercise[], random: () => num
     const left = piles.filter((pile) => pile.questions.length > 0);
     if (left.length === 0) return mixed;
     const others = left.filter((pile) => pile.exercise !== last);
-    const from = others.length > 0 ? others : left;
+    // Un verbe qui a plus de questions que tous les autres réunis passe en premier :
+    // sinon il resterait seul à la fin et reviendrait plusieurs fois de suite.
+    const total = left.reduce((sum, pile) => sum + pile.questions.length, 0);
+    const heavy = others.find((pile) => pile.questions.length > total - pile.questions.length);
+    const from = heavy ? [heavy] : others.length > 0 ? others : left;
     let draw = random() * from.reduce((sum, pile) => sum + pile.questions.length, 0);
     const pile = from.find((p) => (draw -= p.questions.length) < 0) ?? from[from.length - 1]!;
     mixed.push({ exercise: pile.exercise, question: pile.questions.shift()! });

@@ -88,7 +88,7 @@ describe('entraînement de conjugaison', () => {
 
   it('mélange les verbes et les personnes, sans deux fois de suite le même verbe', () => {
     const exercises = pickExercises(conjugationBelt('rose')!);
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 500; i++) {
       const mixed = mixedQuestions(exercises);
       expect(mixed).toHaveLength(18);
       // Chaque forme de chaque verbe, une fois.
@@ -97,9 +97,9 @@ describe('entraînement de conjugaison', () => {
           exerciseQuestions(exercise).map((q) => q.answer).sort(),
         );
       }
-      // Pas deux fois de suite le même verbe tant qu'il en reste d'autres.
+      // Jamais deux fois de suite le même verbe.
       const runs = mixed.filter((item, j) => j > 0 && item.exercise === mixed[j - 1]!.exercise).length;
-      expect(runs).toBeLessThanOrEqual(2);
+      expect(runs).toBe(0);
     }
   });
 });
